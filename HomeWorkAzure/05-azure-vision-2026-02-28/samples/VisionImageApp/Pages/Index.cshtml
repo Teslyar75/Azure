@@ -1,0 +1,66 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Анализ изображения (Azure Vision)";
+}
+
+<div class="container py-4">
+    <h1 class="mb-3">Azure AI Vision — описание и теги</h1>
+    <p class="text-muted">Загрузите изображение. Сервис вернёт краткое описание (caption) и список тегов.</p>
+
+    <form method="post" enctype="multipart/form-data" class="mb-4">
+        <div class="mb-3">
+            <label asp-for="Upload" class="form-label">Файл изображения</label>
+            <input asp-for="Upload" class="form-control" type="file" accept="image/*" />
+        </div>
+        <button type="submit" class="btn btn-primary">Анализировать</button>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.Caption) || Model.Tags.Count > 0)
+    {
+        <div class="card mb-3">
+            <div class="card-header">Описание (caption)</div>
+            <div class="card-body">
+                @if (!string.IsNullOrEmpty(Model.Caption))
+                {
+                    <p class="mb-1"><strong>@Model.Caption</strong></p>
+                    @if (Model.CaptionConfidence is double conf)
+                    {
+                        <small class="text-muted">Уверенность: @(conf.ToString("P1"))</small>
+                    }
+                }
+                else
+                {
+                    <span class="text-muted">Нет данных описания в ответе API.</span>
+                }
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Теги</div>
+            <div class="card-body">
+                @if (Model.Tags.Count > 0)
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var t in Model.Tags.OrderByDescending(x => x.Confidence))
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                @t.Name
+                                <span class="badge bg-secondary rounded-pill">@t.Confidence.ToString("P0")</span>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <span class="text-muted">Теги не получены.</span>
+                }
+            </div>
+        </div>
+    }
+</div>

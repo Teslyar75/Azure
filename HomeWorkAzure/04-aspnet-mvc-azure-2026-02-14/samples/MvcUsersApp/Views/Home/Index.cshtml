@@ -1,0 +1,26 @@
+@model IReadOnlyList<MvcUsersApp.Models.AppUser>
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="mb-4">
+    <h1 class="display-5">Пользователи</h1>
+    <p class="text-muted">Данные загружаются из базы (сид при первом запуске).</p>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+@foreach (var u in Model)
+{
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">@u.Nickname</h5>
+                <p class="card-text mb-1"><strong>Статус:</strong> @u.Status</p>
+                <p class="card-text mb-1"><strong>Дата рождения:</strong> @u.DateOfBirth.ToString("yyyy-MM-dd")</p>
+                <p class="card-text mb-1"><strong>Регистрация:</strong> @u.RegistrationDate.ToString("yyyy-MM-dd HH:mm") UTC</p>
+                <p class="card-text mb-0"><strong>Последний вход:</strong> @u.LastLogin.ToString("yyyy-MM-dd HH:mm") UTC</p>
+            </div>
+        </div>
+    </div>
+}
+</div>

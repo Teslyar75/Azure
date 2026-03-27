@@ -1,0 +1,8 @@
+{
+  "AppName": "MyApplication",
+  "ClientId": "your-client-id-here",
+  "TenantId": "your-tenant-id-here",
+  "RedirectUri": "http://localhost:3000",
+  "ClientSecret": "your-client-secret-here",
+  "CreatedAt": "2026-01-24 12:00:00"
+}
