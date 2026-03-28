@@ -2,6 +2,8 @@
 """
 Скрипт: текст з консолі → Azure OpenAI → короткий переказ + 3 запитання → консоль.
 Потрібні змінні середовища (див. .env.example) або файл .env через python-dotenv (за бажанням).
+
+RU: У Azure параметр model у виклику — це ім'я *deployment* у порталі, а не обов'язково назва моделі OpenAI.
 """
 
 from __future__ import annotations
@@ -93,6 +95,7 @@ def main() -> None:
         print("Текст порожній. Завершення.", file=sys.stderr)
         sys.exit(1)
 
+    # RU: Клієнент звертається до керованого endpoint Azure; api_version узгоджуйте з документацією REST для вашого регіону.
     client = AzureOpenAI(
         azure_endpoint=endpoint,
         api_key=api_key,
@@ -101,6 +104,7 @@ def main() -> None:
 
     print("\n--- Запит до Azure OpenAI... ---\n", flush=True)
 
+    # RU: temperature нижче — менше «творчості»; max_tokens обмежує довжину відповіді.
     completion = client.chat.completions.create(
         model=deployment,
         messages=[

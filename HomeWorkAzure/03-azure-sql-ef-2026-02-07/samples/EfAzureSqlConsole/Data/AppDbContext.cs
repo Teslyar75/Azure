@@ -15,6 +15,7 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // RU: Restrict — при видаленні замовника не видаляти автоматично замовлення (без каскаду).
         modelBuilder.Entity<Order>(entity =>
         {
             entity.HasOne(o => o.Customer)

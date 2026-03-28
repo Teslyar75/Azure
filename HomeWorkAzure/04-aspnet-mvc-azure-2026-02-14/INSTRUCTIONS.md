@@ -1,5 +1,7 @@
 # Задание (14.02.2026): ASP.NET MVC + карточки пользователей + Azure Web App + GitHub Actions
 
+**Концепції та як це працює:** [HOW_IT_WORKS.md](HOW_IT_WORKS.md)
+
 ## Що зроблено в прикладі (`samples/MvcUsersApp`)
 
 - **ASP.NET Core 8 MVC** (модель проєкту MVC).

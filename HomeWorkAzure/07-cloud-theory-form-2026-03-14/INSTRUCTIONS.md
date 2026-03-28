@@ -1,5 +1,7 @@
 # Задание (14.03.2026): Google Form «Облачные сервисы»
 
+**Концепції та теорія:** [HOW_IT_WORKS.md](HOW_IT_WORKS.md) · відповіді для форми: [FORM_ANSWERS.md](FORM_ANSWERS.md)
+
 ## Ссылка на форму
 
 **[Облачные сервисы (Google Forms)](https://docs.google.com/forms/d/e/1FAIpQLScSCMziBkJX1Yr5GAa4PvMOeALN-Zz2uRWMc8wEgqftSbGrUw/viewform)**

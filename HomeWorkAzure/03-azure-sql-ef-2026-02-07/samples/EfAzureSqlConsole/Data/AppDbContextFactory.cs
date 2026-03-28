@@ -5,6 +5,7 @@ using Microsoft.Extensions.Configuration;
 namespace EfAzureSqlConsole.Data;
 
 /// <summary>Потрібно для команди <c>dotnet ef migrations add</c> у консолі.</summary>
+/// <remarks>RU: У режимі design-time не запускається Program.cs — EF викликає лише цю фабрику.</remarks>
 public class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
 {
     public AppDbContext CreateDbContext(string[] args)

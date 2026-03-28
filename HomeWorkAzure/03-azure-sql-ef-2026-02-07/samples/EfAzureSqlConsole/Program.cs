@@ -1,3 +1,5 @@
+// RU: Консольний клієнт до Azure SQL через EF Core: міграції застосовуються окремо (dotnet ef database update),
+//     тут — перевірка з’єднання та демо-вставка даних.
 using EfAzureSqlConsole.Data;
 using EfAzureSqlConsole.Models;
 using Microsoft.EntityFrameworkCore;
@@ -21,7 +23,7 @@ Console.WriteLine("Перевірка підключення до Azure SQL...")
 await db.Database.CanConnectAsync();
 Console.WriteLine("Підключення успішне.");
 
-// Демонстраційні дані (одноразово; можна прибрати після першого запуску)
+// RU: Якщо таблиця порожня — один раз додаємо замовника і замовлення (зв’язок FK CustomerId).
 if (!await db.Customers.AnyAsync())
 {
     var c = new Customer { Name = "ТОВ «Приклад»" };

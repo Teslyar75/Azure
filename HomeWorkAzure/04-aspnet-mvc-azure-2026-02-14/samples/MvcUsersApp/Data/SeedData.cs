@@ -5,6 +5,7 @@ namespace MvcUsersApp.Data;
 
 public static class SeedData
 {
+    /// <summary>RU: Заповнює таблицю тестовими користувачами лише якщо вона порожня (ідемпотентний сид).</summary>
     public static async Task EnsureSeedAsync(AppDbContext db)
     {
         if (await db.Users.AnyAsync())

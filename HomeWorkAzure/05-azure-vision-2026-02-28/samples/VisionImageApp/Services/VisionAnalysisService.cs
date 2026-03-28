@@ -25,6 +25,7 @@ public class VisionAnalysisService
         if (string.IsNullOrWhiteSpace(endpoint) || string.IsNullOrWhiteSpace(key))
             throw new InvalidOperationException("Задайте AzureVision:Endpoint и AzureVision:Key в appsettings.json или User Secrets.");
 
+        // RU: Тіло запиту — сирі байти зображення; ключ у заголовку Ocp-Apim-Subscription-Key (підписка Cognitive Services).
         // См. Image Analysis REST API: https://learn.microsoft.com/azure/ai-services/computer-vision/how-to/image-analysis
         var apiVersion = _config["AzureVision:ApiVersion"] ?? "2024-02-01";
         var url =
@@ -47,6 +48,7 @@ public class VisionAnalysisService
         return ParseResponse(json);
     }
 
+    // RU: Структура JSON залежить від api-version; captionResult / tagsResult — типові поля для features=caption,tags.
     private static VisionAnalysisResult ParseResponse(string json)
     {
         using var doc = JsonDocument.Parse(json);

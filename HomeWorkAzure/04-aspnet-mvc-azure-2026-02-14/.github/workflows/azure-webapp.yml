@@ -3,6 +3,9 @@
 #
 # Якщо корінь репозиторію — папка HomeWorkAzure, шляхи нижче коректні.
 # Якщо репозиторій лише MvcUsersApp — змініть dotnet на MvcUsersApp.csproj без префікса.
+#
+# RU: publish-profile — XML з Azure Portal (Get publish profile); містить облікові дані для Kudu-деплою.
+#     azure/webapps-deploy завантажує зібраний каталог у Web App без ручного FTP.
 
 name: Deploy to Azure Web App
 

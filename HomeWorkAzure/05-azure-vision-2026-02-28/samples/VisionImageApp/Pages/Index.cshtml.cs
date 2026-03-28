@@ -1,3 +1,4 @@
+// RU: Razor Pages: OnPostAsync викликається при POST з форми (multipart). Файл читається в потік і передається в Vision без збереження на диск (мінімум PII на сервері).
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using VisionImageApp.Services;
@@ -15,6 +16,7 @@ public class IndexModel : PageModel
         _logger = logger;
     }
 
+    /// <summary>RU: Прив’язка до поля &lt;input type="file"&gt; у Index.cshtml (name має збігатися).</summary>
     [BindProperty]
     public IFormFile? Upload { get; set; }
 
@@ -27,6 +29,7 @@ public class IndexModel : PageModel
     {
     }
 
+    /// <summary>RU: Валідація на стороні сервера перед викликом Azure (розмір/розширення зменшують зайві запити до API).</summary>
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
         if (Upload == null || Upload.Length == 0)
@@ -50,6 +53,7 @@ public class IndexModel : PageModel
 
         try
         {
+            // RU: Потік одноразовий; не копіюємо у MemoryStream, якщо файл уже прийнятий у буфер Kestrel (для великих файлів у проді варто ліміти в Program.cs).
             await using var stream = Upload.OpenReadStream();
             var result = await _vision.AnalyzeAsync(stream, cancellationToken);
             Caption = result.Caption;
